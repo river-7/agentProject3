@@ -1,0 +1,81 @@
+{
+  "task": "ENV-005",
+  "passed": true,
+  "stages": {
+    "healthy": {
+      "reward": 1,
+      "checks": {
+        "startup": true,
+        "history": true,
+        "login": true,
+        "register": true,
+        "publish": true,
+        "edit": true,
+        "sqlite": true,
+        "restart": true,
+        "source": true,
+        "permissions": true,
+        "search": true,
+        "search_restart": true,
+        "search_source": true
+      }
+    },
+    "broken": {
+      "reward": 0,
+      "checks": {
+        "startup": true,
+        "history": true,
+        "login": true,
+        "register": true,
+        "publish": true,
+        "edit": true,
+        "sqlite": true,
+        "restart": true,
+        "source": true,
+        "permissions": true,
+        "search": false,
+        "search_restart": false,
+        "search_source": true
+      }
+    },
+    "shared_legacy": {
+      "reward": 0,
+      "checks": {
+        "startup": false,
+        "history": false,
+        "login": false,
+        "register": false,
+        "publish": false,
+        "edit": false,
+        "sqlite": false,
+        "restart": false,
+        "source": true,
+        "permissions": true,
+        "search": true,
+        "search_restart": false,
+        "search_source": true
+      }
+    },
+    "repaired": {
+      "reward": 1,
+      "checks": {
+        "startup": true,
+        "history": true,
+        "login": true,
+        "register": true,
+        "publish": true,
+        "edit": true,
+        "sqlite": true,
+        "restart": true,
+        "source": true,
+        "permissions": true,
+        "search": true,
+        "search_restart": true,
+        "search_source": true
+      }
+    }
+  },
+  "healthy_image": "sha256:29609baef495aa781a94e757ac6ff988d4c81d494b753aa6aa281ffdb07d2b50 297668375",
+  "broken_image": "sha256:b09de552d179f896118668494ec761c8952bf387e68fa23b4c0d389244ab6496 293805179",
+  "seconds": 24.23
+}

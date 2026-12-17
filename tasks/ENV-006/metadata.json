@@ -1,0 +1,15 @@
+{
+  "id": "ENV-006",
+  "title": "Failed Production Migration and State Reconciliation",
+  "difficulty": "expert",
+  "faults": [
+    "shared Python path and incomplete search environment",
+    "split SQLite volumes",
+    "divergent identities and commits",
+    "uncheckpointed WAL",
+    "destructive release bootstrap",
+    "replacement volume ownership"
+  ],
+  "reward": "all checks in tests/test_task.py",
+  "quality": "python scripts/verify_task.py ENV-006"
+}

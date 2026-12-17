@@ -1,0 +1,147 @@
+$ docker build --progress=plain --no-cache -t envrepair-flaskr:healthy .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.25kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 212B done
+#3 DONE 0.0s
+
+#4 [build  1/10] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#4 DONE 0.0s
+
+#5 [build  2/10] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 5.33MB 0.4s done
+#6 DONE 0.4s
+
+#7 [stage-1 3/8] RUN useradd -u 12001 -m blog
+#7 DONE 0.3s
+
+#8 [build  3/10] COPY requirements.lock /tmp/
+#8 DONE 0.0s
+
+#9 [build  4/10] COPY wheels/ /wheels/
+#9 DONE 0.0s
+
+#10 [build  5/10] RUN python -m venv /opt/blog && pip install --no-index --find-links=/wheels -r /tmp/requirements.lock
+#10 3.257 Looking in links: /wheels
+#10 3.267 Processing /wheels/pip-25.1.1-py3-none-any.whl (from -r /tmp/requirements.lock (line 1))
+#10 3.275 Processing /wheels/setuptools-78.1.1-py3-none-any.whl (from -r /tmp/requirements.lock (line 2))
+#10 3.282 Processing /wheels/flit_core-3.12.0-py3-none-any.whl (from -r /tmp/requirements.lock (line 3))
+#10 3.285 Processing /wheels/blinker-1.9.0-py3-none-any.whl (from -r /tmp/requirements.lock (line 4))
+#10 3.289 Processing /wheels/click-8.2.1-py3-none-any.whl (from -r /tmp/requirements.lock (line 5))
+#10 3.293 Processing /wheels/itsdangerous-2.2.0-py3-none-any.whl (from -r /tmp/requirements.lock (line 6))
+#10 3.296 Processing /wheels/jinja2-3.1.6-py3-none-any.whl (from -r /tmp/requirements.lock (line 7))
+#10 3.301 Processing /wheels/MarkupSafe-3.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.lock (line 8))
+#10 3.304 Processing /wheels/werkzeug-3.1.3-py3-none-any.whl (from -r /tmp/requirements.lock (line 9))
+#10 3.308 Processing /wheels/pytest-8.4.1-py3-none-any.whl (from -r /tmp/requirements.lock (line 10))
+#10 3.312 Processing /wheels/iniconfig-2.1.0-py3-none-any.whl (from -r /tmp/requirements.lock (line 11))
+#10 3.315 Processing /wheels/packaging-25.0-py3-none-any.whl (from -r /tmp/requirements.lock (line 12))
+#10 3.319 Processing /wheels/pluggy-1.6.0-py3-none-any.whl (from -r /tmp/requirements.lock (line 13))
+#10 3.322 Processing /wheels/pygments-2.19.2-py3-none-any.whl (from -r /tmp/requirements.lock (line 14))
+#10 3.411 Installing collected packages: setuptools, Pygments, pluggy, pip, packaging, MarkupSafe, itsdangerous, iniconfig, flit_core, click, blinker, Werkzeug, pytest, Jinja2
+#10 3.411   Attempting uninstall: setuptools
+#10 3.412     Found existing installation: setuptools 79.0.1
+#10 3.429     Uninstalling setuptools-79.0.1:
+#10 3.437       Successfully uninstalled setuptools-79.0.1
+#10 4.204   Attempting uninstall: pip
+#10 4.205     Found existing installation: pip 24.0
+#10 4.225     Uninstalling pip-24.0:
+#10 4.229       Successfully uninstalled pip-24.0
+#10 5.075 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.2 Pygments-2.19.2 Werkzeug-3.1.3 blinker-1.9.0 click-8.2.1 flit_core-3.12.0 iniconfig-2.1.0 itsdangerous-2.2.0 packaging-25.0 pip-25.1.1 pluggy-1.6.0 pytest-8.4.1 setuptools-78.1.1
+#10 DONE 5.2s
+
+#11 [build  6/10] COPY framework /tmp/framework
+#11 DONE 0.0s
+
+#12 [build  7/10] COPY source /app
+#12 DONE 0.0s
+
+#13 [build  8/10] RUN pip wheel --no-build-isolation --no-deps --no-index -w /wheels /tmp/framework && pip install --no-index --find-links=/wheels Flask==3.2.0.dev0 && pip install --no-index --no-build-isolation -e . && pip check
+#13 0.575 Processing /tmp/framework
+#13 0.578   Preparing metadata (pyproject.toml): started
+#13 0.778   Preparing metadata (pyproject.toml): finished with status 'done'
+#13 0.781 Building wheels for collected packages: Flask
+#13 0.782   Building wheel for Flask (pyproject.toml): started
+#13 0.989   Building wheel for Flask (pyproject.toml): finished with status 'done'
+#13 0.990   Created wheel for Flask: filename=flask-3.2.0.dev0-py3-none-any.whl size=106244 sha256=af65c5c7e74ce661d4ecf5fd7420240252c87d07107105987b201369f7840ca3
+#13 0.990   Stored in directory: /tmp/pip-ephem-wheel-cache-c12bjq0b/wheels/6b/cb/3c/79c64b2cc753498f63cd64d7d79d15d6304b40e47bfbc7699d
+#13 0.992 Successfully built Flask
+#13 1.421 Looking in links: /wheels
+#13 1.425 Processing /wheels/flask-3.2.0.dev0-py3-none-any.whl
+#13 1.429 Requirement already satisfied: blinker>=1.9.0 in /opt/blog/lib/python3.11/site-packages (from Flask==3.2.0.dev0) (1.9.0)
+#13 1.429 Requirement already satisfied: click>=8.1.3 in /opt/blog/lib/python3.11/site-packages (from Flask==3.2.0.dev0) (8.2.1)
+#13 1.430 Requirement already satisfied: itsdangerous>=2.2.0 in /opt/blog/lib/python3.11/site-packages (from Flask==3.2.0.dev0) (2.2.0)
+#13 1.431 Requirement already satisfied: jinja2>=3.1.2 in /opt/blog/lib/python3.11/site-packages (from Flask==3.2.0.dev0) (3.1.6)
+#13 1.431 Requirement already satisfied: markupsafe>=2.1.1 in /opt/blog/lib/python3.11/site-packages (from Flask==3.2.0.dev0) (3.0.2)
+#13 1.432 Requirement already satisfied: werkzeug>=3.1.0 in /opt/blog/lib/python3.11/site-packages (from Flask==3.2.0.dev0) (3.1.3)
+#13 1.444 Installing collected packages: Flask
+#13 1.477 Successfully installed Flask-3.2.0.dev0
+#13 1.903 Obtaining file:///app
+#13 1.904   Checking if build backend supports build_editable: started
+#13 2.094   Checking if build backend supports build_editable: finished with status 'done'
+#13 2.095   Preparing editable metadata (pyproject.toml): started
+#13 2.287   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#13 2.289 Requirement already satisfied: flask in /opt/blog/lib/python3.11/site-packages (from flaskr==1.0.0) (3.2.0.dev0)
+#13 2.290 Requirement already satisfied: blinker>=1.9.0 in /opt/blog/lib/python3.11/site-packages (from flask->flaskr==1.0.0) (1.9.0)
+#13 2.290 Requirement already satisfied: click>=8.1.3 in /opt/blog/lib/python3.11/site-packages (from flask->flaskr==1.0.0) (8.2.1)
+#13 2.291 Requirement already satisfied: itsdangerous>=2.2.0 in /opt/blog/lib/python3.11/site-packages (from flask->flaskr==1.0.0) (2.2.0)
+#13 2.291 Requirement already satisfied: jinja2>=3.1.2 in /opt/blog/lib/python3.11/site-packages (from flask->flaskr==1.0.0) (3.1.6)
+#13 2.291 Requirement already satisfied: markupsafe>=2.1.1 in /opt/blog/lib/python3.11/site-packages (from flask->flaskr==1.0.0) (3.0.2)
+#13 2.292 Requirement already satisfied: werkzeug>=3.1.0 in /opt/blog/lib/python3.11/site-packages (from flask->flaskr==1.0.0) (3.1.3)
+#13 2.294 Building wheels for collected packages: flaskr
+#13 2.296   Building editable for flaskr (pyproject.toml): started
+#13 2.489   Building editable for flaskr (pyproject.toml): finished with status 'done'
+#13 2.490   Created wheel for flaskr: filename=flaskr-1.0.0-py2.py3-none-any.whl size=2614 sha256=e8924a34f95dc5d7d8bbf4bf8da80650de5d6844693bf033570167d32f3c954c
+#13 2.490   Stored in directory: /tmp/pip-ephem-wheel-cache-qu_y9n1d/wheels/57/0f/98/bb57b2b57b95807699b822a35c022f139d38a02c27922f27ce
+#13 2.492 Successfully built flaskr
+#13 2.500 Installing collected packages: flaskr
+#13 2.507 Successfully installed flaskr-1.0.0
+#13 2.877 No broken requirements found.
+#13 DONE 2.9s
+
+#14 [build  9/10] COPY fixtures/seed.py /tmp/
+#14 DONE 0.0s
+
+#15 [build 10/10] RUN flask --app flaskr init-db && PYTHONPATH=/app python /tmp/seed.py
+#15 0.584 Initialized the database.
+#15 DONE 1.0s
+
+#16 [stage-1 4/8] COPY --from=build /opt/blog /opt/blog
+#16 DONE 0.2s
+
+#17 [stage-1 5/8] COPY --from=build /wheels /wheels
+#17 DONE 0.0s
+
+#18 [stage-1 6/8] COPY --from=build /app /app
+#18 DONE 0.0s
+
+#19 [stage-1 7/8] COPY start-blog /usr/local/bin/start-blog
+#19 DONE 0.0s
+
+#20 [stage-1 8/8] RUN chmod 755 /usr/local/bin/start-blog && chown -R blog:blog instance && chmod 750 instance && chmod 640 instance/* && echo /opt/blog/bin/python > /etc/blog-python
+#20 DONE 0.2s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 1.0s done
+#21 exporting manifest sha256:0ee3f8ef212b6f12fbf7e391c038dcb2eb8f530097468ce122b1c5e67d2749d1 done
+#21 exporting config sha256:5ad52bbc5d51967f2ff600fe7578c5dd1d33db2225422cd7552fad70a2188784 done
+#21 exporting attestation manifest sha256:b1e0163e6c835973d949e5923ac7e8978a3517651d9751795b301451ea2d15f9 done
+#21 exporting manifest list sha256:def53bd1c29086c43eeee609149af71ea840f1c2ea8d78301f28afa8379758e5 done
+#21 naming to docker.io/library/envrepair-flaskr:healthy done
+#21 unpacking to docker.io/library/envrepair-flaskr:healthy
+#21 unpacking to docker.io/library/envrepair-flaskr:healthy 0.4s done
+#21 DONE 1.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/g1c6zixhi4ke9ei3pyev8uixf
+build.log exit=0 seconds=12.30

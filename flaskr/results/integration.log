@@ -1,0 +1,20 @@
+$ D:\Anaconda3\python.exe tests/health.py b74f7f63daaef8c0b9596a7a31d6e5c3a34bd07df5a38b7e371c961b3f5217c5
+PASS HTTP history
+PASS service UID 12001
+PASS SQLite integrity and references
+PASS seed records
+PASS login river
+PASS login lin
+PASS registration
+PASS login visitor
+PASS SQLite integrity and references
+PASS publish and read back
+PASS SQLite integrity and references
+PASS edit and preserve history
+PASS HTTP history
+PASS SQLite integrity and references
+PASS all users and posts identical after restart
+PASS login river
+PASS login visitor
+PASS edited post after restart
+integration.log exit=0 seconds=6.05

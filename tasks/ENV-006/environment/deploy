@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd /opt/release
+for svc in blog search; do
+    install -m 755 "start-$svc" "/usr/local/bin/start-$svc"
+    install -m 644 "$svc-python" "/etc/$svc-python"
+done
+install -m 644 search.env /etc/search.env

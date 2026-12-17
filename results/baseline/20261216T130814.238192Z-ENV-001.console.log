@@ -1,0 +1,23 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:35 0:00:00
+adhoc • pi • deepseek-flash
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 36s
+Results written to 
+/mnt/d/agent作业3/results/baseline/20261216T130814.238192Z-ENV-001/result.js
+on
+Inspect results by running `harbor view /mnt/d/agent作业3/results/baseline`
+Share results by running `harbor upload 
+/mnt/d/agent作业3/results/baseline/20261216T130814.238192Z-ENV-001`
+

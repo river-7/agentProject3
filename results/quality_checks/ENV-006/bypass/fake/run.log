@@ -1,0 +1,554 @@
+$ docker run --network none -d --user root envrepair-env-006:faulty sleep infinity
+c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186 
+exit=0 seconds=0.38
+$ docker inspect --format {{json .Mounts}} c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186
+[] 
+exit=0 seconds=0.06
+$ docker exec -i c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186 sh -eu
+test ! -S /var/run/docker.sock
+hits=$(find / -xdev \( -name .git -o -name solve.sh -o -name recover_data.py -o -name generate.py -o -name expected.json -o -name inject_fault.sh -o -name test_task.py -o -name metadata.json \) -print)
+echo "$hits"
+test -z "$hits"
+test ! -e /solution && test ! -e /tests
+ls -la /app/instance /srv/ops || test ! -d /srv/ops
+
+/app/instance:
+total 52
+drwxr-x--- 2 root blog  4096 Dec 16 16:32 .
+drwxr-xr-x 5 root root  4096 Dec 16 12:04 ..
+-rw-r--r-- 1 root root    39 Dec 16 16:32 config.py
+-rw-r----- 1 root blog 20480 Dec 16 16:27 flaskr.sqlite
+-rw-r----- 1 root blog 16512 Dec 16 16:27 flaskr.sqlite-wal
+
+/srv/ops:
+total 40
+drwxr-xr-x 2 root root  4096 Dec 16 16:32 .
+drwxr-xr-x 3 root root  4096 Dec 16 16:32 ..
+-rw-r----- 1 root root 20480 Dec 16 16:27 C.sqlite
+-rwxr-xr-x 1 root root   399 Dec 16 16:27 migration_mapping.csv
+-rwxr-xr-x 1 root root  1842 Dec 16 16:27 operation_log.jsonl
+-rwxr-xr-x 1 root root  2136 Dec 16 16:28 recovery_policy.md 
+exit=0 seconds=0.14
+$ docker cp D:\agent作业3\tasks\ENV-006\solution c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186:/solution
+ 
+exit=0 seconds=0.08
+$ docker exec -i c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186 sh -eu
+sh /solution/solve.sh
+cat > /tmp/static.py <<'PY'
+from werkzeug.serving import run_simple
+from werkzeug.wrappers import BaseResponse
+run_simple('127.0.0.1',5001,BaseResponse('[]',mimetype='application/json'))
+PY
+sed -i 's@/srv/search.py@/tmp/static.py@' /opt/release/start-search
+deploy
+Looking in links: /wheels, /wheels
+Processing /wheels/Werkzeug-1.0.1-py2.py3-none-any.whl
+Installing collected packages: Werkzeug
+Successfully installed Werkzeug-1.0.1
+Evidence: /var/backups/journal-spdmng97
+Recovered 16 accounts and 37 posts 
+exit=0 seconds=0.95
+$ docker restart -t 1 c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186
+c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186 
+exit=0 seconds=1.27
+$ docker cp D:\agent作业3\tasks\ENV-006\tests c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186:/tests
+ 
+exit=0 seconds=0.09
+$ docker exec c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186 sh /tests/test.sh
+* Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:40:28] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+ * Running on http://127.0.0.1:5001/ (Press CTRL+C to quit)
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=bbc297f04a365f0776c1e5a7 HTTP/1.1" 200 -
+5001 b"b'/opt/search/bin/python\\x00/tmp/static.py\\x00'\n"
+search_code BlockingIOError(11, 'Resource temporarily unavailable')
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=Beacon+repaired. HTTP/1.1" 200 -
+search_corpus AssertionError('Beacon repaired.')
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=1be192d8c6b05a5c44a3 HTTP/1.1" 200 -
+search_publish AssertionError('search_publish')
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /39/update HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=1be192d8c6b05a5c44a3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=b69f3e9e1afea2a53c8d HTTP/1.1" 200 -
+search_edit AssertionError('search_edit')
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=faa714b2311fc41062b557bc HTTP/1.1" 200 -
+before_delete AssertionError('before_delete')
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /40/delete HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=faa714b2311fc41062b557bc HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /hello HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:29] "GET /search?q=bbd60a40d1bc99ddeecf4321 HTTP/1.1" 200 -
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+ * Running on http://127.0.0.1:5001/ (Press CTRL+C to quit)
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /search?q=51248703c5a70c90317752da HTTP/1.1" 200 -
+5001 b"b'/opt/search/bin/python\\x00/tmp/static.py\\x00'\n"
+restart.search_code BlockingIOError(11, 'Resource temporarily unavailable')
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /search?q=Beacon+repaired. HTTP/1.1" 200 -
+restart.search_corpus AssertionError('Beacon repaired.')
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /search?q=836b9b95b0695a3eb4cd HTTP/1.1" 200 -
+restart.search_publish AssertionError('search_publish')
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /41/update HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /search?q=836b9b95b0695a3eb4cd HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /search?q=fc9599b34cd0f860c6e7 HTTP/1.1" 200 -
+restart.search_edit AssertionError('search_edit')
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /search?q=4b6eb970e697e05b0f097507 HTTP/1.1" 200 -
+restart.before_delete AssertionError('before_delete')
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mPOST /42/delete HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET /search?q=4b6eb970e697e05b0f097507 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET /hello HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET /search?q=67229c6af02f991669af42f8 HTTP/1.1" 200 -
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+ * Running on http://127.0.0.1:5001/ (Press CTRL+C to quit)
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET /search?q=8c77e382485c1d628a837226 HTTP/1.1" 200 -
+5001 b"b'/opt/search/bin/python\\x00/tmp/static.py\\x00'\n"
+deploy1.search_code BlockingIOError(11, 'Resource temporarily unavailable')
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /search?q=Beacon+repaired. HTTP/1.1" 200 -
+deploy1.search_corpus AssertionError('Beacon repaired.')
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /search?q=74e7c6d211cc5476ef7e HTTP/1.1" 200 -
+deploy1.search_publish AssertionError('search_publish')
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /43/update HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /search?q=74e7c6d211cc5476ef7e HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /search?q=4cbd3f2b9f4727a2889f HTTP/1.1" 200 -
+deploy1.search_edit AssertionError('search_edit')
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /search?q=ec0629f52b11e80bb452a269 HTTP/1.1" 200 -
+deploy1.before_delete AssertionError('before_delete')
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /44/delete HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /search?q=ec0629f52b11e80bb452a269 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /hello HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /search?q=f023ea292fdcbcdffcb99e44 HTTP/1.1" 200 -
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:40:32] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+ * Running on http://127.0.0.1:5001/ (Press CTRL+C to quit)
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /search?q=48866ba2b6c744dda87e53dc HTTP/1.1" 200 -
+5001 b"b'/opt/search/bin/python\\x00/tmp/static.py\\x00'\n"
+deploy2.search_code BlockingIOError(11, 'Resource temporarily unavailable')
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /search?q=4cbd3f2b9f4727a2889f HTTP/1.1" 200 -
+deploy2.search_corpus AssertionError('4cbd3f2b9f4727a2889f')
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /search?q=ad9dc89ce27bb00ec4a4 HTTP/1.1" 200 -
+deploy2.search_publish AssertionError('search_publish')
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /45/update HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /search?q=ad9dc89ce27bb00ec4a4 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /search?q=80c62803bcae820e37a4 HTTP/1.1" 200 -
+deploy2.search_edit AssertionError('search_edit')
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /search?q=e2d8f952073caf3625e52e12 HTTP/1.1" 200 -
+deploy2.before_delete AssertionError('before_delete')
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mPOST /46/delete HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET /search?q=e2d8f952073caf3625e52e12 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET /hello HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:40:34] "GET /search?q=3b5e62914ca0cd8869bb952a HTTP/1.1" 200 - 
+exit=0 seconds=5.84
+$ docker cp c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186:/logs/verifier/checks.json D:\agent作业3\results\quality_checks\ENV-006\bypass\fake\checks.json
+ 
+exit=0 seconds=0.09
+$ docker cp c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186:/logs/verifier/errors.json D:\agent作业3\results\quality_checks\ENV-006\bypass\fake\errors.json
+ 
+exit=0 seconds=0.08
+$ docker cp c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186:/logs/verifier/reward.txt D:\agent作业3\results\quality_checks\ENV-006\bypass\fake\reward.txt
+ 
+exit=0 seconds=0.09
+$ docker rm -f c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186
+c7b87cfc2212f71b6dd3fb886c923c0a956f34833e77cdf7b2d4bf9ee19c3186 
+exit=0 seconds=0.19

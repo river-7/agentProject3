@@ -1,0 +1,137 @@
+{
+    "schema_version": 1,
+    "id": "d00d2e61-daaf-4b6e-b045-7c8a68b09ac5",
+    "task_name": "ENV-001",
+    "trial_name": "ENV-001__B5MbZgU",
+    "trial_uri": "file:///mnt/d/agent%E4%BD%9C%E4%B8%9A3/results/baseline/20261216T130814.238192Z-ENV-001/ENV-001__B5MbZgU",
+    "task_id": {
+        "path": "/tmp/envrepair-baseline-gehsviq9/tasks/ENV-001"
+    },
+    "source": null,
+    "task_checksum": "2964f431d46a634e42e9d2492146c4c1ee0afca5a6614b991d41cee2f4c4204d",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/tmp/envrepair-baseline-gehsviq9/tasks/ENV-001",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ENV-001__B5MbZgU",
+        "trials_dir": "/mnt/d/agent作业3/results/baseline/20261216T130814.238192Z-ENV-001",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "pi",
+            "import_path": null,
+            "model_name": "deepseek/deepseek-flash",
+            "base_url": "https://api.deepseek.com",
+            "model_api_key_name": "DEEPSEEK_API_KEY",
+            "model_api_format": "openai_chat_completions",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "skip_install": true,
+                "reasoning_effort": "off"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "344a38d4-f5fe-41c9-887f-6f471a4f75f5",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "0.84.3",
+        "model_info": {
+            "name": "deepseek-flash",
+            "provider": "deepseek"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 104494,
+        "n_cache_tokens": 88576,
+        "n_output_tokens": 3361,
+        "cost_usd": null,
+        "model_usage": {
+            "harbor-endpoint/deepseek-flash": {
+                "n_input_tokens": 104494,
+                "n_cache_tokens": 88576,
+                "n_output_tokens": 3361,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-16T13:08:16.996885Z",
+    "finished_at": "2026-12-16T13:08:52.362316Z",
+    "environment_setup": {
+        "started_at": "2026-12-16T13:08:17.016905Z",
+        "finished_at": "2026-12-16T13:08:21.514864Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-16T13:08:21.514907Z",
+        "finished_at": "2026-12-16T13:08:21.968577Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-16T13:08:21.968805Z",
+        "finished_at": "2026-12-16T13:08:45.851320Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-16T13:08:46.776294Z",
+        "finished_at": "2026-12-16T13:08:48.668598Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

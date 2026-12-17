@@ -1,0 +1,39 @@
+[
+  {
+    "task": "ENV-005",
+    "difficulty": "hard",
+    "agent": "nop",
+    "agent_version": "1.0.0",
+    "model": null,
+    "thinking": null,
+    "budget_seconds": 1200,
+    "model_info": null,
+    "status": "offline_verifier_probe",
+    "reward": 0.0,
+    "checks": {
+      "startup": true,
+      "history": true,
+      "login": true,
+      "register": true,
+      "publish": true,
+      "edit": true,
+      "sqlite": true,
+      "restart": true,
+      "source": true,
+      "permissions": true,
+      "search": false,
+      "search_restart": false,
+      "search_source": true
+    },
+    "agent_seconds": 0.000414,
+    "tokens": null,
+    "tool_calls": null,
+    "exception": null,
+    "model_error": null,
+    "failed_checks": [
+      "search",
+      "search_restart"
+    ],
+    "trial_directory": "ENV-005__wotpEFF"
+  }
+]

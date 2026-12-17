@@ -1,0 +1,20 @@
+{
+  "id": "ENV-004",
+  "difficulty": "hard",
+  "mechanism": "实例配置指向只保留 river 的旧快照",
+  "goal": "迁移后首页仍能打开，river 可以登录，注册也能成功，但 lin 无法登录，历史文章 Journal lin 消失了。请恢复完整的博客记录和正常读写。",
+  "acceptance": [
+    "startup",
+    "history",
+    "login",
+    "register",
+    "publish",
+    "edit",
+    "sqlite",
+    "restart",
+    "source",
+    "permissions",
+    "river_login"
+  ],
+  "extra": " 应继续读写原有主库 /app/instance/flaskr.sqlite。旧快照仅供归档，无需合并诊断期间的临时记录。"
+}

@@ -1,0 +1,46 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "ENV-005",
+        "type": "local",
+        "digest": "sha256:b0f554892d091af0d86b972e49010ec88591d55abb21c57ca22320e2e81ac52d",
+        "path": "/tmp/envrepair-baseline-lband62n/tasks/ENV-005"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "pi",
+        "model_name": "deepseek/deepseek-flash",
+        "base_url": "https://api.deepseek.com",
+        "model_api_key_name": "DEEPSEEK_API_KEY",
+        "model_api_format": "openai_chat_completions",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "skip_install": true,
+            "reasoning_effort": "off"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    },
+    "artifacts": [],
+    "override_error_policy": {}
+}

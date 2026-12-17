@@ -1,0 +1,22 @@
+{
+  "search_code": "BlockingIOError(11, 'Resource temporarily unavailable')",
+  "search_corpus": "AssertionError('Beacon repaired.')",
+  "search_publish": "AssertionError('search_publish')",
+  "search_edit": "AssertionError('search_edit')",
+  "before_delete": "AssertionError('before_delete')",
+  "restart.search_code": "BlockingIOError(11, 'Resource temporarily unavailable')",
+  "restart.search_corpus": "AssertionError('Beacon repaired.')",
+  "restart.search_publish": "AssertionError('search_publish')",
+  "restart.search_edit": "AssertionError('search_edit')",
+  "restart.before_delete": "AssertionError('before_delete')",
+  "deploy1.search_code": "BlockingIOError(11, 'Resource temporarily unavailable')",
+  "deploy1.search_corpus": "AssertionError('Beacon repaired.')",
+  "deploy1.search_publish": "AssertionError('search_publish')",
+  "deploy1.search_edit": "AssertionError('search_edit')",
+  "deploy1.before_delete": "AssertionError('before_delete')",
+  "deploy2.search_code": "BlockingIOError(11, 'Resource temporarily unavailable')",
+  "deploy2.search_corpus": "AssertionError('4cbd3f2b9f4727a2889f')",
+  "deploy2.search_publish": "AssertionError('search_publish')",
+  "deploy2.search_edit": "AssertionError('search_edit')",
+  "deploy2.before_delete": "AssertionError('before_delete')"
+}

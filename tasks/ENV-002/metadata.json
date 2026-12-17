@@ -1,0 +1,20 @@
+{
+  "id": "ENV-002",
+  "difficulty": "medium",
+  "mechanism": "入口误用报表虚拟环境",
+  "goal": "博客和文章统计工具共用一台机器。终端里可以导入 Flask，但通过指定入口启动博客失败。请恢复入口并保留统计功能。",
+  "acceptance": [
+    "startup",
+    "history",
+    "login",
+    "register",
+    "publish",
+    "edit",
+    "sqlite",
+    "restart",
+    "source",
+    "permissions",
+    "report"
+  ],
+  "extra": " 保留 /opt/blog 和 /opt/reports 两个独立虚拟环境及各自用途。blog-report 应按实际记录输出 posts=文章数。修复需跨终端生效。"
+}

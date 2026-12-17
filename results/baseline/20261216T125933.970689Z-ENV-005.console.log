@@ -1,0 +1,37 @@
+20:59:35 - LiteLLM:WARNING: get_model_cost_map.py:395 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 104] Connection reset by peer); retrying in 2.6s
+20:59:35 - LiteLLM:WARNING: get_model_cost_map.py:794 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 104] Connection reset by peer. Falling back to local backup.
+                       pi agent auth resolution (dry run)                       
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Setting             ┃ Value                                                  ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Parsed provider     │ deepseek                                               │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Resolved model      │ deepseek-flash                                         │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Endpoint            │ https://example.invalid/v1                             │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ API format          │ openai_chat_completions                                │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ API key precedence  │ 1. --api-key-name DEEPSEEK_API_KEY — selected          │
+│                     │ (********lder)                                         │
+│                     │ 2. --ae DEEPSEEK_API_KEY — not set                     │
+│                     │ 3. --ae OPENAI_API_KEY — not set                       │
+│                     │ 4. ambient DEEPSEEK_API_KEY — not selected             │
+│                     │ (********lder)                                         │
+│                     │ 5. ambient OPENAI_API_KEY — not set                    │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Base URL precedence │ 1. --base-url — selected (https://example.invalid/v1)  │
+│                     │ 2. --ae DEEPSEEK_BASE_URL — not set                    │
+│                     │ 3. --ae DEEPSEEK_API_BASE — not set                    │
+│                     │ 4. --ae OPENAI_BASE_URL — not set                      │
+│                     │ 5. --ae OPENAI_API_BASE — not set                      │
+│                     │ 6. ambient DEEPSEEK_BASE_URL — not set                 │
+│                     │ 7. ambient DEEPSEEK_API_BASE — not set                 │
+│                     │ 8. ambient OPENAI_BASE_URL — not set                   │
+│                     │ 9. ambient OPENAI_API_BASE — not set                   │
+│                     │ 10. Default base URL — not selected                    │
+│                     │ (https://api.deepseek.com)                             │
+└─────────────────────┴────────────────────────────────────────────────────────┘
+Keys and model availability were not verified. Native login or other 
+authentication may apply when no API key is found.
+Dry run OK — 1 trial(s); nothing was run.

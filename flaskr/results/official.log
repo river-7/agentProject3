@@ -1,0 +1,35 @@
+$ docker run --rm envrepair-flaskr:healthy python -m pytest -p no:cacheprovider -v
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.4.1, pluggy-1.6.0 -- /opt/blog/bin/python
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 24 items
+
+tests/test_auth.py::test_register PASSED                                 [  4%]
+tests/test_auth.py::test_register_validate_input[--Username is required.] PASSED [  8%]
+tests/test_auth.py::test_register_validate_input[a--Password is required.] PASSED [ 12%]
+tests/test_auth.py::test_register_validate_input[test-test-already registered] PASSED [ 16%]
+tests/test_auth.py::test_login PASSED                                    [ 20%]
+tests/test_auth.py::test_login_validate_input[a-test-Incorrect username.] PASSED [ 25%]
+tests/test_auth.py::test_login_validate_input[test-a-Incorrect password.] PASSED [ 29%]
+tests/test_auth.py::test_logout PASSED                                   [ 33%]
+tests/test_blog.py::test_index PASSED                                    [ 37%]
+tests/test_blog.py::test_login_required[/create] PASSED                  [ 41%]
+tests/test_blog.py::test_login_required[/1/update] PASSED                [ 45%]
+tests/test_blog.py::test_login_required[/1/delete] PASSED                [ 50%]
+tests/test_blog.py::test_author_required PASSED                          [ 54%]
+tests/test_blog.py::test_exists_required[/2/update] PASSED               [ 58%]
+tests/test_blog.py::test_exists_required[/2/delete] PASSED               [ 62%]
+tests/test_blog.py::test_create PASSED                                   [ 66%]
+tests/test_blog.py::test_update PASSED                                   [ 70%]
+tests/test_blog.py::test_create_update_validate[/create] PASSED          [ 75%]
+tests/test_blog.py::test_create_update_validate[/1/update] PASSED        [ 79%]
+tests/test_blog.py::test_delete PASSED                                   [ 83%]
+tests/test_db.py::test_get_close_db PASSED                               [ 87%]
+tests/test_db.py::test_init_db_command PASSED                            [ 91%]
+tests/test_factory.py::test_config PASSED                                [ 95%]
+tests/test_factory.py::test_hello PASSED                                 [100%]
+
+============================== 24 passed in 0.58s ==============================
+official.log exit=0 seconds=1.49

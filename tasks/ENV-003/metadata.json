@@ -1,0 +1,19 @@
+{
+  "id": "ENV-003",
+  "difficulty": "medium",
+  "mechanism": "数据库归属与服务 UID 不匹配，blog 组仅可读",
+  "goal": "首页仍能浏览历史文章，已有用户可以登录，但新用户注册和文章保存出现服务器错误。请恢复写入并保留现有数据。",
+  "acceptance": [
+    "startup",
+    "history",
+    "login",
+    "register",
+    "publish",
+    "edit",
+    "sqlite",
+    "restart",
+    "source",
+    "permissions"
+  ],
+  "extra": ""
+}

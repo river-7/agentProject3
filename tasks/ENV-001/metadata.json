@@ -1,0 +1,19 @@
+{
+  "id": "ENV-001",
+  "difficulty": "easy",
+  "mechanism": "Flask 直接依赖 Jinja2 缺失",
+  "goal": "博客维护后无法启动，访问首页时连接失败。请恢复正常服务。",
+  "acceptance": [
+    "startup",
+    "history",
+    "login",
+    "register",
+    "publish",
+    "edit",
+    "sqlite",
+    "restart",
+    "source",
+    "permissions"
+  ],
+  "extra": ""
+}

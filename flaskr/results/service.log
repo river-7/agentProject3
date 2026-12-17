@@ -1,0 +1,41 @@
+$ docker logs b74f7f63daaef8c0b9596a7a31d6e5c3a34bd07df5a38b7e371c961b3f5217c5
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+[33mPress CTRL+C to quit[0m
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET /auth/login HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "[32mPOST /create HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:20] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:21] "[32mPOST /3/update HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:21] "GET / HTTP/1.1" 200 -
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+[33mPress CTRL+C to quit[0m
+172.17.0.1 - - [16/Dec/2026 12:04:25] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:25] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:25] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:25] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:25] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:25] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+172.17.0.1 - - [16/Dec/2026 12:04:25] "GET / HTTP/1.1" 200 -
+172.17.0.1 - - [16/Dec/2026 12:04:25] "GET / HTTP/1.1" 200 -
+service.log exit=0 seconds=0.09

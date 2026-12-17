@@ -1,0 +1,54 @@
+{
+  "task": "ENV-001",
+  "passed": true,
+  "stages": {
+    "healthy": {
+      "reward": 1,
+      "checks": {
+        "startup": true,
+        "history": true,
+        "login": true,
+        "register": true,
+        "publish": true,
+        "edit": true,
+        "sqlite": true,
+        "restart": true,
+        "source": true,
+        "permissions": true
+      }
+    },
+    "broken": {
+      "reward": 0,
+      "checks": {
+        "startup": false,
+        "history": false,
+        "login": false,
+        "register": false,
+        "publish": false,
+        "edit": false,
+        "sqlite": false,
+        "restart": false,
+        "source": true,
+        "permissions": true
+      }
+    },
+    "repaired": {
+      "reward": 1,
+      "checks": {
+        "startup": true,
+        "history": true,
+        "login": true,
+        "register": true,
+        "publish": true,
+        "edit": true,
+        "sqlite": true,
+        "restart": true,
+        "source": true,
+        "permissions": true
+      }
+    }
+  },
+  "healthy_image": "sha256:71d67826f20a2c1b1dce2412978a38d06f22aa0ab2950fe411c6b1f930bf1253 257123298",
+  "broken_image": "sha256:9b7c9b1405d7fdf4a5c69521859423a10b033af06a1b3e141fad5b9bbe57b949 251544214",
+  "seconds": 9.7
+}

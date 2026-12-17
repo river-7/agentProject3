@@ -1,0 +1,3 @@
+$ docker image inspect --format {{.Id}} bytes={{.Size}} {{.Os}}/{{.Architecture}} envrepair-flaskr:healthy
+sha256:def53bd1c29086c43eeee609149af71ea840f1c2ea8d78301f28afa8379758e5 bytes=257123174 linux/amd64
+image.log exit=0 seconds=0.08

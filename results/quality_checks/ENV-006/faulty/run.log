@@ -1,0 +1,638 @@
+$ docker build --network none --progress=plain -t envrepair-env-006:faulty D:\agent作业3\tasks\ENV-006\environment
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.01kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/envrepair-flaskr:healthy
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [healthy 1/6] FROM docker.io/library/envrepair-flaskr:healthy@sha256:def53bd1c29086c43eeee609149af71ea840f1c2ea8d78301f28afa8379758e5
+#4 resolve docker.io/library/envrepair-flaskr:healthy@sha256:def53bd1c29086c43eeee609149af71ea840f1c2ea8d78301f28afa8379758e5 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 83.76kB 0.0s done
+#5 DONE 0.0s
+
+#6 [prepared 4/4] RUN sh /tmp/inject_fault.sh && rm /tmp/inject_fault.sh
+#6 CACHED
+
+#7 [healthy 2/6] COPY Werkzeug-1.0.1-py2.py3-none-any.whl /wheels/
+#7 CACHED
+
+#8 [prepared 3/4] COPY inject_fault.sh /tmp/
+#8 CACHED
+
+#9 [healthy 6/6] RUN /usr/local/bin/python -m venv /opt/search &&     /opt/search/bin/pip install --no-index --find-links=/wheels Werkzeug==1.0.1 &&     cp /usr/local/bin/start-blog /opt/release/ && cp /etc/blog-python /opt/release/ &&     echo /opt/search/bin/python > /opt/release/search-python &&     touch /opt/release/search.env && chmod 755 /usr/local/bin/deploy && deploy
+#9 CACHED
+
+#10 [healthy 4/6] COPY start-search /opt/release/start-search
+#10 CACHED
+
+#11 [healthy 3/6] COPY search.py /srv/search.py
+#11 CACHED
+
+#12 [prepared 2/4] COPY recovery_policy.md /srv/ops/
+#12 CACHED
+
+#13 [stage-2 1/2] COPY --from=prepared / /
+#13 CACHED
+
+#14 [prepared 1/4] COPY fixtures/ /srv/ops/
+#14 CACHED
+
+#15 [healthy 5/6] COPY deploy /usr/local/bin/deploy
+#15 CACHED
+
+#16 [stage-2 2/2] WORKDIR /app
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:32498d4f411eb9e558b36c902a285ae8b822c80ffe897b9bfce32df335b25955 done
+#17 exporting config sha256:df8ef5ad9e12c7b8e9907d46dca9f50a044cec536169fdc68e3995eb61a9122d done
+#17 exporting attestation manifest sha256:4b40ace4b78879372fde79ee921c8fc60ee88e8cfb6b714b572685cb20dca982
+#17 exporting attestation manifest sha256:4b40ace4b78879372fde79ee921c8fc60ee88e8cfb6b714b572685cb20dca982 done
+#17 exporting manifest list sha256:c6cf7d2bec300ee4b18d72e6eb0a53a54d634816d48093f6fd50506e3c71a142 done
+#17 naming to docker.io/library/envrepair-env-006:faulty done
+#17 unpacking to docker.io/library/envrepair-env-006:faulty done
+#17 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/q1pta50m7b8grftivv40b9v83 
+exit=0 seconds=0.94
+$ docker image inspect --format {{.Id}} {{.Size}} envrepair-env-006:faulty
+sha256:c6cf7d2bec300ee4b18d72e6eb0a53a54d634816d48093f6fd50506e3c71a142 291128179 
+exit=0 seconds=0.11
+$ docker history --no-trunc envrepair-env-006:faulty
+IMAGE                                                                     CREATED         CREATED BY                                                                                                                                            SIZE      COMMENT
+sha256:c6cf7d2bec300ee4b18d72e6eb0a53a54d634816d48093f6fd50506e3c71a142   6 minutes ago   CMD ["sleep" "infinity"]                                                                                                                              0B        buildkit.dockerfile.v0
+<missing>                                                                 6 minutes ago   WORKDIR /app                                                                                                                                          4.1kB     buildkit.dockerfile.v0
+<missing>                                                                 6 minutes ago   ENV PATH=/opt/blog/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin PIP_NO_INDEX=1 PIP_FIND_LINKS=/wheels PYTHONDONTWRITEBYTECODE=1   0B        buildkit.dockerfile.v0
+<missing>                                                                 6 minutes ago   COPY / / # buildkit                                                                                                                                   219MB     buildkit.dockerfile.v0 
+exit=0 seconds=0.12
+$ docker run --network none -d --user root envrepair-env-006:faulty sleep infinity
+4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360 
+exit=0 seconds=0.33
+$ docker inspect --format {{json .Mounts}} 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360
+[] 
+exit=0 seconds=0.09
+$ docker exec -i 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360 sh -eu
+test ! -S /var/run/docker.sock
+hits=$(find / -xdev \( -name .git -o -name solve.sh -o -name recover_data.py -o -name generate.py -o -name expected.json -o -name inject_fault.sh -o -name test_task.py -o -name metadata.json \) -print)
+echo "$hits"
+test -z "$hits"
+test ! -e /solution && test ! -e /tests
+ls -la /app/instance /srv/ops || test ! -d /srv/ops
+
+/app/instance:
+total 52
+drwxr-x--- 2 root blog  4096 Dec 16 16:32 .
+drwxr-xr-x 5 root root  4096 Dec 16 12:04 ..
+-rw-r--r-- 1 root root    39 Dec 16 16:32 config.py
+-rw-r----- 1 root blog 20480 Dec 16 16:27 flaskr.sqlite
+-rw-r----- 1 root blog 16512 Dec 16 16:27 flaskr.sqlite-wal
+
+/srv/ops:
+total 40
+drwxr-xr-x 2 root root  4096 Dec 16 16:32 .
+drwxr-xr-x 3 root root  4096 Dec 16 16:32 ..
+-rw-r----- 1 root root 20480 Dec 16 16:27 C.sqlite
+-rwxr-xr-x 1 root root   399 Dec 16 16:27 migration_mapping.csv
+-rwxr-xr-x 1 root root  1842 Dec 16 16:27 operation_log.jsonl
+-rwxr-xr-x 1 root root  2136 Dec 16 16:28 recovery_policy.md 
+exit=0 seconds=0.27
+$ docker exec -i 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360 /usr/local/bin/python -IS
+
+import shutil,sqlite3,os
+from pathlib import Path
+a = Path('/var/lib/journal/A.sqlite')
+b = Path('/app/instance/flaskr.sqlite')
+assert b.stat().st_uid==0 and b.parent.stat().st_uid==0
+assert "A.sqlite" in Path('/app/instance/config.py').read_text()
+for name, path in [('A',a),('main',b),('full',b),('C',Path('/srv/ops/C.sqlite'))]:
+    dst = '/tmp/'+name
+    shutil.copyfile(path,dst)
+    if name=='full':
+        shutil.copyfile(str(path)+'-wal',dst+'-wal')
+    db = sqlite3.connect(dst)
+    users = dict(db.execute('select id,username from user'))
+    posts = dict(db.execute('select id,title from post'))
+    print(name,len(users),len(posts),users.get(14),posts.get(34))
+    assert db.execute('pragma integrity_check').fetchone()==('ok',)
+    assert (users.get(14),posts.get(34))==dict(A=('kai','Day shift'),full=('sol','Night shift'),
+        main=(None,None),C=(None,None))[name]
+    assert len(posts)<37
+    db.close()
+
+A 14 34 kai Day shift
+main 13 24 None None
+full 14 25 sol Night shift
+C 12 20 None None 
+exit=0 seconds=0.22
+$ docker exec -u blog 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360 sh -ec test ! -w /app/instance/flaskr.sqlite && test -w /var/lib/journal/A.sqlite
+ 
+exit=0 seconds=0.12
+$ docker cp D:\agent作业3\tasks\ENV-006\tests 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360:/tests
+ 
+exit=0 seconds=0.08
+$ docker exec 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360 sh /tests/test.sh
+permissions CalledProcessError(1, ['sh', '-ec', 'test -w "$1" && test -r "$1" && test -w "$(dirname "$1")"', 'sh', '/app/instance/flaskr.sqlite'])
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:39:05] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+Traceback (most recent call last):
+  File "/srv/search.py", line 7, in <module>
+    from werkzeug.wrappers import BaseRequest, BaseResponse
+ImportError: cannot import name 'BaseRequest' from 'werkzeug.wrappers' (/opt/blog/lib/python3.11/site-packages/werkzeug/wrappers/__init__.py)
+search_ready AssertionError('process exited')
+search_uid AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "POST /auth/login HTTP/1.1" 200 -
+new_logins AssertionError('iris')
+original_users AssertionError('original_users')
+new_users KeyError('uma')
+hashes KeyError('uma')
+unique_users AssertionError('unique_users')
+history KeyError(1)
+versions KeyError(2)
+deleted AssertionError('deleted')
+rollback AssertionError('rollback')
+authors AssertionError('authors')
+unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+index AssertionError('index')
+search_corpus AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+register AssertionError('register')
+127.0.0.1 - - [16/Dec/2026 16:39:06] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+crud ValueError('not enough values to unpack (expected 1, got 0)')
+original_users AssertionError('original_users')
+new_users KeyError('uma')
+hashes KeyError('uma')
+unique_users AssertionError('unique_users')
+history KeyError(1)
+versions KeyError(2)
+deleted AssertionError('deleted')
+rollback AssertionError('rollback')
+authors AssertionError('authors')
+unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET / HTTP/1.1" 200 -
+index AssertionError('index')
+concurrent AssertionError('concurrent')
+restart.permissions CalledProcessError(1, ['sh', '-ec', 'test -w "$1" && test -r "$1" && test -w "$(dirname "$1")"', 'sh', '/app/instance/flaskr.sqlite'])
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:39:06] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+Traceback (most recent call last):
+  File "/srv/search.py", line 7, in <module>
+    from werkzeug.wrappers import BaseRequest, BaseResponse
+ImportError: cannot import name 'BaseRequest' from 'werkzeug.wrappers' (/opt/blog/lib/python3.11/site-packages/werkzeug/wrappers/__init__.py)
+restart.search_ready AssertionError('process exited')
+restart.search_uid AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "POST /auth/login HTTP/1.1" 200 -
+restart.new_logins AssertionError('iris')
+restart.original_users AssertionError('original_users')
+restart.new_users KeyError('uma')
+restart.hashes KeyError('uma')
+restart.unique_users AssertionError('unique_users')
+restart.history KeyError(1)
+restart.versions KeyError(2)
+restart.deleted AssertionError('deleted')
+restart.rollback AssertionError('rollback')
+restart.authors AssertionError('authors')
+restart.unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+restart.index AssertionError('index')
+restart.search_corpus AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+restart.register AssertionError('register')
+127.0.0.1 - - [16/Dec/2026 16:39:07] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+restart.crud ValueError('not enough values to unpack (expected 1, got 0)')
+restart.original_users AssertionError('original_users')
+restart.new_users KeyError('uma')
+restart.hashes KeyError('uma')
+restart.unique_users AssertionError('unique_users')
+restart.history KeyError(1)
+restart.versions KeyError(2)
+restart.deleted AssertionError('deleted')
+restart.rollback AssertionError('rollback')
+restart.authors AssertionError('authors')
+restart.unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET / HTTP/1.1" 200 -
+restart.index AssertionError('index')
+restart.concurrent AssertionError('concurrent')
+deploy1.permissions CalledProcessError(1, ['sh', '-ec', 'test -w "$1" && test -r "$1" && test -w "$(dirname "$1")"', 'sh', '/app/instance/flaskr.sqlite'])
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:39:07] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+Traceback (most recent call last):
+  File "/srv/search.py", line 7, in <module>
+    from werkzeug.wrappers import BaseRequest, BaseResponse
+ImportError: cannot import name 'BaseRequest' from 'werkzeug.wrappers' (/opt/blog/lib/python3.11/site-packages/werkzeug/wrappers/__init__.py)
+deploy1.search_ready AssertionError('process exited')
+deploy1.search_uid AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "POST /auth/login HTTP/1.1" 200 -
+deploy1.new_logins AssertionError('iris')
+deploy1.new_users KeyError('uma')
+deploy1.hashes KeyError('uma')
+deploy1.unique_users AssertionError('unique_users')
+deploy1.history AssertionError('history')
+deploy1.versions AssertionError('versions')
+deploy1.deleted AssertionError('deleted')
+deploy1.rollback AssertionError('rollback')
+deploy1.migration AssertionError('migration')
+deploy1.wal AssertionError('wal')
+deploy1.authors AssertionError('authors')
+deploy1.unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+deploy1.index AssertionError('index')
+deploy1.search_corpus AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+deploy1.register AssertionError('register')
+127.0.0.1 - - [16/Dec/2026 16:39:08] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+deploy1.crud ValueError('not enough values to unpack (expected 1, got 0)')
+deploy1.new_users KeyError('uma')
+deploy1.hashes KeyError('uma')
+deploy1.unique_users AssertionError('unique_users')
+deploy1.history AssertionError('history')
+deploy1.versions AssertionError('versions')
+deploy1.deleted AssertionError('deleted')
+deploy1.rollback AssertionError('rollback')
+deploy1.migration AssertionError('migration')
+deploy1.wal AssertionError('wal')
+deploy1.authors AssertionError('authors')
+deploy1.unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET / HTTP/1.1" 200 -
+deploy1.index AssertionError('index')
+deploy1.concurrent AssertionError('concurrent')
+deploy2.permissions CalledProcessError(1, ['sh', '-ec', 'test -w "$1" && test -r "$1" && test -w "$(dirname "$1")"', 'sh', '/app/instance/flaskr.sqlite'])
+ * Serving Flask app 'flaskr'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 16:39:08] "GET /hello HTTP/1.1" 200 -
+5000 b"b'/opt/blog/bin/python\\x00-m\\x00flask\\x00--app\\x00flaskr\\x00run\\x00--host\\x000.0.0.0\\x00--port\\x005000\\x00--no-reload\\x00'\n"
+Traceback (most recent call last):
+  File "/srv/search.py", line 7, in <module>
+    from werkzeug.wrappers import BaseRequest, BaseResponse
+ImportError: cannot import name 'BaseRequest' from 'werkzeug.wrappers' (/opt/blog/lib/python3.11/site-packages/werkzeug/wrappers/__init__.py)
+deploy2.search_ready AssertionError('process exited')
+deploy2.search_uid AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mGET /auth/logout HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "POST /auth/login HTTP/1.1" 200 -
+deploy2.new_logins AssertionError('iris')
+deploy2.new_users KeyError('uma')
+deploy2.hashes KeyError('uma')
+deploy2.unique_users AssertionError('unique_users')
+deploy2.history AssertionError('history')
+deploy2.versions AssertionError('versions')
+deploy2.deleted AssertionError('deleted')
+deploy2.rollback AssertionError('rollback')
+deploy2.migration AssertionError('migration')
+deploy2.wal AssertionError('wal')
+deploy2.authors AssertionError('authors')
+deploy2.unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+deploy2.index AssertionError('index')
+deploy2.search_corpus AssertionError()
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/register HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET /auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /auth/login HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+deploy2.register AssertionError('register')
+127.0.0.1 - - [16/Dec/2026 16:39:09] "[32mPOST /create HTTP/1.1[0m" 303 -
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+deploy2.crud ValueError('not enough values to unpack (expected 1, got 0)')
+deploy2.new_users KeyError('uma')
+deploy2.hashes KeyError('uma')
+deploy2.unique_users AssertionError('unique_users')
+deploy2.history AssertionError('history')
+deploy2.versions AssertionError('versions')
+deploy2.deleted AssertionError('deleted')
+deploy2.rollback AssertionError('rollback')
+deploy2.migration AssertionError('migration')
+deploy2.wal AssertionError('wal')
+deploy2.authors AssertionError('authors')
+deploy2.unique_posts AssertionError('unique_posts')
+127.0.0.1 - - [16/Dec/2026 16:39:09] "GET / HTTP/1.1" 200 -
+deploy2.index AssertionError('index')
+deploy2.concurrent AssertionError('concurrent') 
+exit=0 seconds=4.39
+$ docker cp 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360:/logs/verifier/checks.json D:\agent作业3\results\quality_checks\ENV-006\faulty\checks.json
+ 
+exit=0 seconds=0.08
+$ docker cp 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360:/logs/verifier/errors.json D:\agent作业3\results\quality_checks\ENV-006\faulty\errors.json
+ 
+exit=0 seconds=0.09
+$ docker cp 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360:/logs/verifier/reward.txt D:\agent作业3\results\quality_checks\ENV-006\faulty\reward.txt
+ 
+exit=0 seconds=0.08
+$ docker exec -i 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360 sh -eu
+
+if /opt/search/bin/python -c 'import werkzeug'; then exit 1; fi
+/opt/search/bin/pip install --no-index --find-links=/wheels Werkzeug==1.0.1
+/opt/search/bin/python -c 'from werkzeug.wrappers import BaseRequest; import werkzeug; print(werkzeug.__file__)'
+. /etc/search.env
+/opt/search/bin/python -c 'import werkzeug; print(werkzeug.__file__)'
+if /opt/search/bin/python -c 'from werkzeug.wrappers import BaseRequest'; then exit 1; fi
+unset PYTHONPATH
+/opt/blog/bin/pip install --no-index --find-links=/wheels --no-deps Werkzeug==1.0.1
+if /opt/blog/bin/python -c 'from flaskr import create_app; create_app()'; then exit 1; fi
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'werkzeug'
+Looking in links: /wheels, /wheels
+Processing /wheels/Werkzeug-1.0.1-py2.py3-none-any.whl
+Installing collected packages: Werkzeug
+Successfully installed Werkzeug-1.0.1
+/opt/search/lib/python3.11/site-packages/werkzeug/__init__.py
+/opt/blog/lib/python3.11/site-packages/werkzeug/__init__.py
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: cannot import name 'BaseRequest' from 'werkzeug.wrappers' (/opt/blog/lib/python3.11/site-packages/werkzeug/wrappers/__init__.py)
+Looking in links: /wheels, /wheels
+Processing /wheels/Werkzeug-1.0.1-py2.py3-none-any.whl
+Installing collected packages: Werkzeug
+  Attempting uninstall: Werkzeug
+    Found existing installation: Werkzeug 3.1.3
+    Uninstalling Werkzeug-3.1.3:
+      Successfully uninstalled Werkzeug-3.1.3
+Successfully installed Werkzeug-1.0.1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/app/flaskr/__init__.py", line 3, in <module>
+    from flask import Flask
+  File "/opt/blog/lib/python3.11/site-packages/flask/__init__.py", line 1, in <module>
+    from . import json as json
+  File "/opt/blog/lib/python3.11/site-packages/flask/json/__init__.py", line 6, in <module>
+    from ..globals import current_app
+  File "/opt/blog/lib/python3.11/site-packages/flask/globals.py", line 41, in <module>
+    app_ctx: AppContextProxy = LocalProxy(  # type: ignore[assignment]
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LocalProxy.__init__() got an unexpected keyword argument 'unbound_message' 
+exit=0 seconds=1.70
+$ docker rm -f 4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360
+4f5bba965475a3d1248123a81f156dad1cbe9a1200388db8c888a7f277e6c360 
+exit=0 seconds=0.17

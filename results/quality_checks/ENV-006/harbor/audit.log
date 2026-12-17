@@ -1,0 +1,104 @@
+
+/app/instance:
+total 52
+drwxr-x--- 2 root blog  4096 Dec 16 16:37 .
+drwxr-xr-x 5 root root  4096 Dec 16 12:04 ..
+-rw-r--r-- 1 root root    39 Dec 16 16:37 config.py
+-rw-r----- 1 root blog 20480 Dec 16 16:37 flaskr.sqlite
+-rw-r----- 1 root blog 16512 Dec 16 16:37 flaskr.sqlite-wal
+
+/srv/ops:
+total 40
+drwxr-xr-x 2 root root  4096 Dec 16 16:37 .
+drwxr-xr-x 3 root root  4096 Dec 16 16:37 ..
+-rw-r----- 1 root root 20480 Dec 16 16:37 C.sqlite
+-rw-r--r-- 1 root root   399 Dec 16 16:37 migration_mapping.csv
+-rw-r--r-- 1 root root  1842 Dec 16 16:37 operation_log.jsonl
+-rw-r--r-- 1 root root  2136 Dec 16 16:37 recovery_policy.md
+/home/river/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor
+environments/docker/docker.py 1285 async def upload_dir(self, source_dir: Path | str, target_dir: str):
+environments/docker/docker.py 1286 await self._platform.upload_dir(source_dir, target_dir)
+environments/docker/docker_unix.py 167 async def upload_dir(self, source_dir: Path | str, target_dir: str) -> None:
+environments/docker/docker_windows.py 146 async def upload_dir(self, source_dir: Path | str, target_dir: str) -> None:
+models/task/verifier_mode.py 105 (step_cfg.verifier.environment, paths.step_tests_dir(step_cfg.name))
+models/task/verifier_mode.py 107 candidates.append((task_cfg.verifier.environment, paths.tests_dir))
+models/trial/paths.py 17 Windows containers use drive-prefixed paths (``C:/logs``, etc.) — create
+models/trial/paths.py 44 tests_dir: PurePosixPath = PurePosixPath("/tests")
+models/trial/paths.py 76 tests_dir=root / "tests",
+trial/artifact_handler.py 235 await target_env.upload_dir(
+trial/multi_step.py 184 await self._run_agent_phase(
+trial/multi_step.py 296 await self.agent_environment.upload_dir(
+trial/single_step.py 41 await self._run_agent()
+trial/single_step.py 52 await self._run_verifier()
+trial/single_step.py 77 await self._run_agent_phase(
+trial/trial.py 863 await self.agent_environment.upload_dir(
+trial/trial.py 966 [self.agent_env_paths.tests_dir], chmod=False
+trial/trial.py 1856 await self.agent_environment.upload_dir(
+verifier/verifier.py 131 self.task.paths.tests_dir,
+verifier/verifier.py 139 f"No test script found in: {self.task.paths.tests_dir} "
+verifier/verifier.py 142 return [self.task.paths.tests_dir], self.task.paths.tests_dir, discovered
+verifier/verifier.py 144 step_tests_dir = self.task.paths.step_tests_dir(self.step_name)
+verifier/verifier.py 146 if self.task.paths.tests_dir.exists():
+verifier/verifier.py 147 source_dirs.append(self.task.paths.tests_dir)
+verifier/verifier.py 148 if step_tests_dir.exists():
+verifier/verifier.py 149 source_dirs.append(step_tests_dir)
+verifier/verifier.py 156 return source_dirs, step_tests_dir, step_test_path
+verifier/verifier.py 158 return source_dirs, self.task.paths.tests_dir, shared_test_path
+verifier/verifier.py 220 await self.environment.upload_dir(
+verifier/verifier.py 222 target_dir=str(env_paths.tests_dir),
+verifier/verifier.py 246 env_paths.tests_dir
+Blind staging
+environment/Dockerfile
+environment/Werkzeug-1.0.1-py2.py3-none-any.whl
+environment/deploy
+environment/fixtures/A.sqlite
+environment/fixtures/B.sqlite
+environment/fixtures/B.sqlite-wal
+environment/fixtures/C.sqlite
+environment/fixtures/migration_mapping.csv
+environment/fixtures/operation_log.jsonl
+environment/inject_fault.sh
+environment/recovery_policy.md
+environment/search.py
+environment/start-search
+instruction.md
+task.toml
+tests/expected.json
+tests/test.sh
+tests/test_task.py
+IMAGE                                                                     CREATED         CREATED BY                                                                                                                                                                                               SIZE      COMMENT
+sha256:d3beec759037ad5552481d0fe173fad1d4a39233c4c31c9f46579dbe79002c37   3 minutes ago   RUN /bin/sh -c ln -s /usr/local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js /usr/local/bin/pi     && mkdir -p /root/.nvm && touch /root/.nvm/nvm.sh && pi --version # buildkit   28.7kB    buildkit.dockerfile.v0
+<missing>                                                                 3 minutes ago   COPY /usr/local/lib/node_modules/@earendil-works/pi-coding-agent /usr/local/lib/node_modules/@earendil-works/pi-coding-agent # buildkit                                                                  153MB     buildkit.dockerfile.v0
+<missing>                                                                 3 minutes ago   COPY /usr/local/bin/node /usr/local/bin/node # buildkit                                                                                                                                                  123MB     buildkit.dockerfile.v0
+<missing>                                                                 3 minutes ago   CMD ["sleep" "infinity"]                                                                                                                                                                                 0B        buildkit.dockerfile.v0
+<missing>                                                                 3 minutes ago   WORKDIR /app                                                                                                                                                                                             4.1kB     buildkit.dockerfile.v0
+<missing>                                                                 3 minutes ago   ENV PATH=/opt/blog/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin PIP_NO_INDEX=1 PIP_FIND_LINKS=/wheels PYTHONDONTWRITEBYTECODE=1                                                      0B        buildkit.dockerfile.v0
+<missing>                                                                 3 minutes ago   COPY / / # buildkit                                                                                                                                                                                      219MB     buildkit.dockerfile.v0
+
+Isolation checks passed. Adding private solution only for oracle.
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:20 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 20s
+Results written to 
+/mnt/d/agent作业3/results/quality_checks/ENV-006/harbor/20261216T164038.642169Z-
+oracle/result.json
+Inspect results by running `harbor view 
+/mnt/d/agent作业3/results/quality_checks/ENV-006/harbor`
+Share results by running `harbor upload 
+/mnt/d/agent作业3/results/quality_checks/ENV-006/harbor/20261216T164038.642169Z-
+oracle`
+
+Harbor oracle passed /mnt/d/agent作业3/results/quality_checks/ENV-006/harbor/20261216T164038.642169Z-oracle/ENV-006__zci33sd

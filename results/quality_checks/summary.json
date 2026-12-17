@@ -1,0 +1,48 @@
+{
+  "ENV-001": {
+    "passed": true,
+    "seconds": 9.7,
+    "rewards": {
+      "healthy": 1,
+      "broken": 0,
+      "repaired": 1
+    }
+  },
+  "ENV-002": {
+    "passed": true,
+    "seconds": 9.39,
+    "rewards": {
+      "healthy": 1,
+      "broken": 0,
+      "repaired": 1
+    }
+  },
+  "ENV-003": {
+    "passed": true,
+    "seconds": 9.38,
+    "rewards": {
+      "healthy": 1,
+      "broken": 0,
+      "repaired": 1
+    }
+  },
+  "ENV-004": {
+    "passed": true,
+    "seconds": 17.12,
+    "rewards": {
+      "healthy": 1,
+      "broken": 0,
+      "repaired": 1
+    }
+  },
+  "ENV-005": {
+    "passed": true,
+    "seconds": 24.23,
+    "rewards": {
+      "healthy": 1,
+      "broken": 0,
+      "shared_legacy": 0,
+      "repaired": 1
+    }
+  }
+}

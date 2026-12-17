@@ -1,0 +1,20 @@
+{"seq": 1, "branch": "B", "action": "edit", "local_id": 28, "status": "committed"}
+{"seq": 2, "branch": "B", "action": "edit", "local_id": 27, "status": "committed"}
+{"seq": 3, "branch": "B", "action": "edit", "local_id": 20, "status": "committed"}
+{"seq": 4, "branch": "B", "action": "delete", "local_id": 23, "status": "committed"}
+{"seq": 5, "branch": "B", "action": "register", "local_id": 13, "status": "committed", "username": "iris"}
+{"seq": 6, "branch": "B", "action": "publish", "local_id": 31, "status": "committed"}
+{"seq": 7, "branch": "B", "action": "publish", "local_id": 32, "status": "committed"}
+{"seq": 8, "branch": "B", "action": "publish", "local_id": 33, "status": "committed"}
+{"seq": 9, "branch": "B", "action": "register", "local_id": 14, "status": "committed", "username": "sol"}
+{"seq": 10, "branch": "B", "action": "publish", "local_id": 34, "status": "committed"}
+{"seq": 11, "branch": "A", "action": "edit", "local_id": 11, "status": "committed"}
+{"seq": 12, "branch": "A", "action": "edit", "local_id": 2, "status": "committed"}
+{"seq": 13, "branch": "A", "action": "edit", "local_id": 12, "status": "aborted", "proposed_body": "Gauge missing."}
+{"seq": 14, "branch": "A", "action": "delete", "local_id": 19, "status": "aborted"}
+{"seq": 15, "branch": "A", "action": "register", "local_id": 13, "status": "committed", "username": "uma"}
+{"seq": 16, "branch": "A", "action": "publish", "local_id": 31, "status": "committed"}
+{"seq": 17, "branch": "A", "action": "publish", "local_id": 32, "status": "committed"}
+{"seq": 18, "branch": "A", "action": "publish", "local_id": 33, "status": "committed"}
+{"seq": 19, "branch": "A", "action": "register", "local_id": 14, "status": "committed", "username": "kai"}
+{"seq": 20, "branch": "A", "action": "publish", "local_id": 34, "status": "committed"}

@@ -1,0 +1,14 @@
+**
+!requirements.lock
+!framework/
+!framework/**
+!source/
+!source/**
+!fixtures/
+!fixtures/**
+!start-blog
+!wheels/
+!wheels/*.whl
+wheels/flask-*.whl
+**/.git*
+**/__pycache__
